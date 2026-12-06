@@ -1,0 +1,23 @@
+# Build outputs
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+*.cache
+TestResults/
+artifacts/
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+secrets.json
+appsettings.Local.json
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+
+# Generated React production bundle for IIS Express
+SkillForge.Api/wwwroot/

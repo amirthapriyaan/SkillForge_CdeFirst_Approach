@@ -1,0 +1,32 @@
+# Visual Studio / .NET
+.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+*.cache
+TestResults/
+
+# Node / Vite
+**/node_modules/
+**/dist/
+**/coverage/
+**/.vite/
+
+# Secrets and local environment
+.env
+.env.*
+**/secrets.json
+**/appsettings.Local.json
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+!.env.example
+!**/.env.example
+!**/.env.development.example
+!**/.env.production.example
+
+# Generated React production bundle for IIS Express
+/skillforge_backend/SkillForge.Api/wwwroot/

@@ -1,0 +1,63 @@
+@baseUrl = http://localhost:5000
+@token = paste-access-token-here
+
+### Health (anonymous)
+GET {{baseUrl}}/api/health
+Accept: application/json
+
+### Register Student (student address convention required)
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Priya Sharma",
+  "dateOfBirth": "2003-06-15",
+  "email": "priya.sharma.student@skillforge.edu.com",
+  "password": "REPLACE_WITH_STRONG_STUDENT_PASSWORD",
+  "designation": "Student"
+}
+
+### Register Teacher (teacher application)
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Dr. Kavitha Subramanian",
+  "dateOfBirth": "1985-04-20",
+  "email": "kavitha.subramanian.teacher@skillforge.edu.com",
+  "password": "REPLACE_WITH_STRONG_TEACHER_PASSWORD",
+  "designation": "Teacher",
+  "department": "Computer Science",
+  "highestQualification": "M.Tech",
+  "specialization": "Software Engineering",
+  "yearsOfExperience": 8
+}
+
+### Login (replace credentials)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@skillforge.edu.com",
+  "password": "REPLACE_WITH_ADMIN_PASSWORD"
+}
+
+### Current authenticated user
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### Categories
+GET {{baseUrl}}/api/categories
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### Courses (Student sees published only; Teacher sees all)
+GET {{baseUrl}}/api/courses?pageNumber=1&pageSize=10
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### Pending teacher applications (Admin only)
+GET {{baseUrl}}/api/admin/teachers/pending
+Authorization: Bearer {{token}}
+Accept: application/json
